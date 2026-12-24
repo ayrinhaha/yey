@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8b0000">
+  <meta name="description" content="A Christmas note and a song for someone special.">
+  <title>A Christmas Surprise for You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Parisienne&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- The snow layer stays outside the screens and modal so snowfall never stops during navigation. -->
+  <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+  <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+
+  <div class="light-string" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <main>
+    <!-- FRAME 1: Opening surprise -->
+    <section class="screen intro-screen is-active" id="introScreen" aria-labelledby="introTitle">
+      <div class="intro-card glass-card">
+        <div class="tiny-label"><span class="label-star">✦</span> A CHRISTMAS SURPRISE <span class="label-star">✦</span>
+        </div>
+
+        <div class="penguin-frame" id="introPenguinFrame">
+          <!-- Add your Santa penguin GIF at assets/penguin-santa.gif -->
+          <img class="penguin-image" id="happyPenguin" src="assets/penguin-santa.gif"
+            alt="A cute penguin wearing a Santa hat" data-fallback="happy">
+          <div class="image-fallback penguin-fallback" id="happyPenguinFallback" aria-hidden="true">
+            <span class="fallback-santa-hat"></span>
+            <span class="fallback-penguin"></span>
+          </div>
+          <span class="penguin-sparkle sparkle-one">✦</span>
+          <span class="penguin-sparkle sparkle-two">✧</span>
+          <span class="penguin-sparkle sparkle-three">✦</span>
+        </div>
+
+
+        <h1 id="introTitle">Irene has a<br><span>gift for you.</span></h1>
+        <p class="intro-copy">I made something for you. Want to see it?</p>
+
+        <div class="intro-actions">
+          <button class="button button-gold" id="yesButton" type="button">
+            YES! <span aria-hidden="true"></span>
+          </button>
+          <button class="button button-ghost" id="noButton" type="button">
+            NO <span aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="no-reaction" id="noReaction" aria-live="polite" hidden>
+          <div class="sad-penguin-frame">
+            <!-- Add your sad penguin GIF at assets/penguin-sad.gif -->
+            <img class="sad-penguin-image" id="sadPenguin" src="assets/penguin-sad.gif" alt="A sad little penguin"
+              data-fallback="sad">
+            <div class="image-fallback sad-fallback" id="sadPenguinFallback" aria-hidden="true"></div>
+          </div>
+          <p id="noMessage">Wait... WHAT?</p>
+          <span class="no-submessage">Ayaw mo??? Bato ko 'to sa bahay neu :D</span>
+        </div>
+
+
+      </div>
+      <span class="corner-decor corner-left" aria-hidden="true">❄</span>
+      <span class="corner-decor corner-right" aria-hidden="true">✦</span>
+    </section>
+
+    <!-- FRAME 2: Main greeting and gifts -->
+    <section class="screen main-screen" id="mainScreen" aria-labelledby="mainTitle" hidden>
+      <div class="main-wrap">
+        <header class="greeting-header">
+          <div class="tiny-label"><span class="label-star">✦</span> DECEMBER 25 <span class="label-star">✦</span></div>
+          <p class="script-kicker">A note before the year ends</p>
+          <h1 id="mainTitle">Merry Christmas,<br><span>my Rasty!</span> <span class="title-heart"
+              aria-hidden="true">♥</span></h1>
+        </header>
+
+        <div class="postcard-wrap">
+          <div class="postcard-deco deco-top-left" aria-hidden="true">✦</div>
+          <div class="postcard-deco deco-top-right" aria-hidden="true">❄</div>
+          <figure class="couple-polaroid">
+            <div class="photo-window">
+              <!-- Add your picture at assets/couple-photo.jpg. Use a landscape or portrait photo; it will fit without forced cropping. -->
+              <img src="assets/couple-photo.jpg" id="couplePhoto" alt="A favorite photo of the two of us"
+                data-fallback="couple">
+              <div class="image-fallback couple-fallback" id="couplePhotoFallback" aria-hidden="true">
+                <span aria-hidden="true">✧</span>
+                <small>Our photo goes here</small>
+              </div>
+            </div>
+            <figcaption><span aria-hidden="true">♥</span></figcaption>
+            <span class="polaroid-tape" aria-hidden="true"></span>
+          </figure>
+          <span class="postcard-stamp" aria-hidden="true"><i>love,<br> always</i></span>
+        </div>
+
+        <p class="introductory-message">As this year comes to a close, I'm glad I got to share most of it with you.</p>
+
+        <section class="gifts-section" aria-labelledby="giftsTitle">
+          <div class="section-heading">
+            <span class="heading-line"></span>
+            <h2 id="giftsTitle">GIFTS</h2>
+            <span class="heading-line"></span>
+          </div>
+          <div class="gift-grid">
+            <button class="gift-card song-gift" id="songGift" type="button" aria-haspopup="dialog"
+              aria-label="Open your gift: The Best Thing I Ever Did">
+              <span class="gift-card-sparkle sparkle-a" aria-hidden="true">✦</span>
+              <span class="gift-art gift-art-song" aria-hidden="true">
+                <span class="gift-bow"></span>
+                <span class="gift-lid"></span>
+                <span class="gift-box"><span class="gift-ribbon-vertical"></span><span
+                    class="gift-ribbon-horizontal"></span></span>
+                <span class="gift-icon">♫</span>
+              </span>
+              <span class="gift-name">A Song for You</span>
+              <span class="gift-description">TWICE — The Best Thing I Ever Did.</span>
+              <span class="gift-open-hint">Tap to unwrap <span aria-hidden="true">↗</span></span>
+            </button>
+
+            <button class="gift-card letter-gift" id="letterGift" type="button" aria-haspopup="dialog"
+              aria-label="Open your gift: A Letter">
+              <span class="gift-card-sparkle sparkle-b" aria-hidden="true">✧</span>
+              <span class="gift-art gift-art-letter" aria-hidden="true">
+                <span class="gift-bow"></span>
+                <span class="gift-lid"></span>
+                <span class="gift-box"><span class="gift-ribbon-vertical"></span><span
+                    class="gift-ribbon-horizontal"></span></span>
+                <span class="gift-icon">♥</span>
+              </span>
+              <span class="gift-name">A Letter</span>
+              <span class="gift-description">A few words before the year ends.</span>
+              <span class="gift-open-hint">Tap to unwrap <span aria-hidden="true">↗</span></span>
+            </button>
+          </div>
+        </section>
+
+        <footer class="main-footer">The best thing I ever did was finding my way towards you. Merry Christmas. <span
+            aria-hidden="true">♥</span></footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- One reusable modal is used for both gifts. -->
+  <div class="modal-backdrop" id="giftModal" role="presentation" hidden>
+    <section class="gift-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <button class="modal-close" id="closeModal" type="button" aria-label="Close gift">×</button>
+
+      <!-- GIFT 1: Song player -->
+      <div class="modal-content song-content" id="songContent" hidden>
+        <div class="modal-icon song-modal-icon" aria-hidden="true">♫</div>
+
+        <h2 id="modalTitle">The Best Thing I Ever Did</h2>
+
+
+        <div class="record-wrap" aria-hidden="true">
+          <div class="record" id="record"><span class="record-center">♥</span></div>
+          <span class="record-note note-one">♪</span><span class="record-note note-two">♫</span>
+        </div>
+
+        <div class="song-details">
+          <!-- The featured song is The Best Thing I Ever Did by TWICE. -->
+
+          <p class="song-caption">by TWICE</p>
+        </div>
+
+        <!-- Add your MP3 file at assets/christmas-song.mp3 -->
+        <audio id="christmasAudio" preload="metadata" src="assets/christmas-song.mp3"></audio>
+        <div class="audio-player">
+          <button class="play-button" id="playPauseButton" type="button" aria-label="Play song">▶</button>
+          <div class="audio-track-area">
+            <input id="audioProgress" class="audio-progress" type="range" min="0" max="100" value="0" step="0.1"
+              aria-label="Song progress">
+            <div class="audio-times"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+          </div>
+        </div>
+        <p class="audio-status" id="audioStatus" aria-live="polite">The song is ready. Press play when you are.</p>
+      </div>
+
+      <!-- GIFT 2: Magical reveal, then letter -->
+      <div class="modal-content letter-content" id="letterContent" hidden>
+        <div class="letter-prelude" id="letterPrelude">
+          <div class="prelude-gift" aria-hidden="true"><span></span><i>✦</i><b>✧</b></div>
+          <p class="modal-eyebrow">MERRY CHRISTMAS!</p>
+          <h2 id="letterPreludeTitle">A note for you</h2>
+          <div class="loading-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+
+        <article class="christmas-letter" id="christmasLetter" aria-labelledby="letterTitle" hidden>
+          <div class="letter-top-decoration" aria-hidden="true"><span>✦</span><span>❄</span><span>♥</span></div>
+          <p class="letter-date">DECEMBER 25, 2026</p>
+          <h2 id="letterTitle">To my Rasty,</h2>
+          <div class="letter-body">
+
+            <p>It's funny how Christmas became a reminder of how things had turned out for us. Never would I have
+              imagined that a simple greeting would lead me to someone who would eventually become such an important
+              part of my life. But we're done imagining what that would be like because, somehow, we're already living
+              in it.
+              <br>
+              <br>May this Christmas be a little pause from everything this year has asked of us. I know this year
+              hasn't been the kindest one but please always keep in mind that I'll always be here for you. Even if the
+              lights are inevitably dimmer than before, I'll be the one who stays and make sure you
+              never have to walk alone in the dark.
+              <br>
+              <br><strong>You are, and will always be, one of the best things that ever happened to me.</strong>
+              <br>
+              <br>Merry Christmas, baby kooooo! I love you so much.
+            </p>
+
+          </div>
+          <p class="letter-signoff">Yours,</p>
+          <p class="letter-signature">Irene <span>♥</span></p>
+          <div class="letter-seal" aria-hidden="true">♥</div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>
